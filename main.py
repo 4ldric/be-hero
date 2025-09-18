@@ -1,6 +1,4 @@
 # Estrutura inicial
-from os import get_inheritable
-
 
 class Personagem():
     def __init__(self, nome, vida, nivel):
@@ -48,7 +46,29 @@ class Inimigo(Personagem):
         return f"{super().exibir_detalhes()}\nTipo: {self.get_tipo()}\n"
 
 
-heroi = Heroi("pool", 100, 5, "super força")
-print(heroi.exibir_detalhes())
-inimigo = Inimigo("Morcegao", 50, 2, "voador")
-print(inimigo.exibir_detalhes())
+# Criando o orquestrador de combate
+class Jogo:
+    def __init__(self):
+        self.heroi = Heroi("pool", 100, 5, "super força")
+        self.inimigo = Inimigo("Morcegao", 50, 2, "voador")
+
+    def iniciar_combate(self):
+        print("Iniciando batalha\n")
+        self.heroi.exibir_detalhes()
+        self.inimigo.exibir_detalhes()
+
+        while self.heroi.get_vida() > 0 and self.inimigo.get_vida() > 0:
+            print("== Detalhes dos Personagens ==\n")
+            print(self.heroi.exibir_detalhes())
+            print(self.inimigo.exibir_detalhes())
+
+            input("Pressione Enter para atacar...")
+
+
+# Criando instancia para iniciar o jogo
+jogo = Jogo()
+jogo.iniciar_combate()
+
+
+
+
