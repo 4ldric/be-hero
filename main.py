@@ -19,6 +19,18 @@ class Personagem():
     # Retornando os atributos dos personagens para exibição
     def exibir_detalhes(self):
         return f"Nome: {self.get_nome()}\nVida: {self.get_vida()}\nNivel: {self.get_nivel()}"
+    
+    # Metodos de ataque e recebimento de dano
+    def receber_dano(self, dano):
+        self.__vida -= dano
+        if self.__vida < 0:
+            self.__vida = 0
+
+
+    def atacar(self, alvo):
+        dano = self.__nivel * 2
+        alvo.receber_dano(dano)
+        print(f"{self.get_nome()} atacou {alvo.get_nome()} e causou {dano} de dano!")
 
 # criando a estrutura de personagens
 class Heroi(Personagem):
@@ -63,12 +75,23 @@ class Jogo:
             print(self.inimigo.exibir_detalhes())
 
             input("Pressione Enter para atacar...")
+            escolha = input(
+                """
+    === Habilidades ===
+» [1]. Ataque Normal
+» [2]. Ataque Especial
 
+Escolha uma opção: """)
 
+            if escolha == "1":
+                self.heroi.atacar(self.inimigo)
+            else:
+                print("Escolha uma opção valida!")
+        # Condição para quando encerrar a batalha
+        if self.heroi.get_vida() > 0:
+            print("Parabens, você venceu a batalha!")
+        else:
+            print("Você foi derrotado!!")
 # Criando instancia para iniciar o jogo
 jogo = Jogo()
 jogo.iniciar_combate()
-
-
-
-
