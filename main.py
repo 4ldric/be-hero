@@ -30,7 +30,7 @@ class Personagem():
     def atacar(self, alvo):
         dano = self.__nivel * 2
         alvo.receber_dano(dano)
-        print(f"{self.get_nome()} atacou {alvo.get_nome()} e causou {dano} de dano!")
+        print(f"\n{self.get_nome()} atacou {alvo.get_nome()} e causou {dano} de dano!")
 
 # criando a estrutura de personagens
 class Heroi(Personagem):
@@ -44,6 +44,11 @@ class Heroi(Personagem):
     # Retornando atributo especifico do heroi (polimorfismo)
     def exibir_detalhes(self):
         return f"{super().exibir_detalhes()}\nHabilidade: {self.get_habilidade()}\n"
+
+    def ataque_especial(self, alvo):
+        dano = self.get_nivel() * 5
+        alvo.receber_dano(dano)
+        print(f"\n{self.get_nome()} usou a habilidade {self.get_habilidade()} em {alvo.get_nome()} e causou {dano} de dano!")
 
 class Inimigo(Personagem):
     def __init__(self, nome, vida, nivel, tipo):
@@ -70,7 +75,7 @@ class Jogo:
         self.inimigo.exibir_detalhes()
 
         while self.heroi.get_vida() > 0 and self.inimigo.get_vida() > 0:
-            print("== Detalhes dos Personagens ==\n")
+            print("\n== Detalhes dos Personagens ==\n")
             print(self.heroi.exibir_detalhes())
             print(self.inimigo.exibir_detalhes())
 
@@ -85,13 +90,19 @@ Escolha uma opção: """)
 
             if escolha == "1":
                 self.heroi.atacar(self.inimigo)
+            elif escolha == "2":
+                self.heroi.ataque_especial(self.inimigo)
             else:
                 print("Escolha uma opção valida!")
+
+            # condição para que o inimigo ataque no seu turno
+            if self.inimigo.get_vida() > 0:
+                self.inimigo.atacar(self.heroi)
         # Condição para quando encerrar a batalha
         if self.heroi.get_vida() > 0:
-            print("Parabens, você venceu a batalha!")
+            print("\nParabens, você venceu a batalha!")
         else:
-            print("Você foi derrotado!!")
+            print("\nVocê foi derrotado!!")
 # Criando instancia para iniciar o jogo
 jogo = Jogo()
 jogo.iniciar_combate()
